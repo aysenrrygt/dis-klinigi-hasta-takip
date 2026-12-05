@@ -6,5 +6,21 @@ namespace görsel_programlama_diş_kliniği
         {
             InitializeComponent();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (var con = Baglanti.Al())
+                {
+                    con.Open();
+                    MessageBox.Show("Veritabanına bağlandı!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Hata: " + ex.Message);
+            }
+        }
     }
 }
