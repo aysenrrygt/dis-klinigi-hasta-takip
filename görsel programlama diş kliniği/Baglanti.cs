@@ -1,15 +1,24 @@
-﻿using MySql.Data.MySqlClient;
+﻿using System.Configuration;
+using MySql.Data.MySqlClient;
 
-namespace görsel_programlama_diş_kliniği
+namespace DisKlinigi
 {
+    // Veritabanı bağlantısını oluşturan yardımcı sınıf.
+    // Bağlantı bilgisi koda yazılmaz; App.config dosyasındaki "DisKlinigi" kaydından okunur.
     public static class Baglanti
     {
-        private static string cs =
-            "Server=127.0.0.1;Port=3306;Database=dis_klinigi;Uid=root;Pwd=Klinik26!;";
-
         public static MySqlConnection Al()
         {
-            return new MySqlConnection(cs);
+            ConnectionStringSettings? ayar = ConfigurationManager.ConnectionStrings["DisKlinigi"];
+
+            if (ayar == null || string.IsNullOrWhiteSpace(ayar.ConnectionString))
+            {
+                throw new InvalidOperationException(
+                    "Bağlantı bilgisi bulunamadı. App.config.ornek dosyasını App.config adıyla kopyalayıp " +
+                    "kendi MySQL kullanıcı adı ve şifrenizi yazın.");
+            }
+
+            return new MySqlConnection(ayar.ConnectionString);
         }
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ÖRNEK AYAR DOSYASI
+  1) Bu dosyayı aynı klasöre "App.config" adıyla kopyalayın.
+  2) Uid ve Pwd kısmına kendi MySQL kullanıcı adınızı ve şifrenizi yazın.
+  App.config .gitignore içinde olduğu için şifreniz GitHub'a gönderilmez.
+-->
+<configuration>
+  <connectionStrings>
+    <add name="DisKlinigi"
+         connectionString="Server=127.0.0.1;Port=3306;Database=dis_klinigi;Uid=root;Pwd=SIFRENIZI_YAZIN;" />
+  </connectionStrings>
+</configuration>

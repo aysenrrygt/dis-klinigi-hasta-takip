@@ -424,3 +424,7 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Gerçek veritabanı ayar dosyası (şifre içerir) - depoya gönderilmez.
+# Örnek için: görsel programlama diş kliniği/App.config.ornek
+**/App.config
